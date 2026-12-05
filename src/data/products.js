@@ -11079,7 +11079,7 @@ export const products = [
     "subcategory": "",
     "inStock": false,
     "isNew": false,
-    "isOnOffer": true,
+    "isOnOffer": false,
     "tags": [
       "nier",
       "nierautomata",
@@ -11095,10 +11095,7 @@ export const products = [
       "Guide Books",
       "Videojuegos"
     ],
-    "discountPercentage": 0,
-    "originalPrice": 49999,
-    "offerStartDate": "",
-    "offerEndDate": ""
+    "discountPercentage": 0
   },
   {
     "id": 1782608389326,
@@ -22252,5 +22249,157 @@ export const products = [
     "categories": [
       "Guide Books"
     ]
+  },
+  {
+    "id": 1796446738619,
+    "image": "/images/products/product-1796446738619-0.webp",
+    "images": [
+      "/images/products/product-1796446738619-0.webp",
+      "/images/products/product-1796446738619-1.webp",
+      "/images/products/product-1796446738619-2.webp",
+      "/images/products/product-1796446738619-3.webp",
+      "/images/products/product-1796446738619-4.webp",
+      "/images/products/product-1796446738619-5.webp",
+      "/images/products/product-1796446738619-6.webp",
+      "/images/products/product-1796446738619-7.webp"
+    ],
+    "name": "Blue archive C102 Utsura-Uraraka Set",
+    "description": "Set de 4 artículos del videojuego Blue Archive que incluye:\n• Artbook Doujinshi de Ryuuge Kisaki llamado \"RAKUGAKI WAHA- 17\"\n• Carpeta plástica A4 de Hayase Yuuka\n• Paño de microfibra de Arona\n• Llavero de goma de Asuma Toki",
+    "details": "Set de 4 artículos del videojuego Blue Archive que incluye:\n• Artbook Doujinshi de Ryuuge Kisaki llamado \"RAKUGAKI WAHA- 17\"\n• Carpeta plástica A4 de Hayase Yuuka\n• Paño de microfibra de Arona\n• Llavero de goma de Asuma Toki",
+    "price": 44999,
+    "category": "Doujinshis",
+    "subcategory": "",
+    "inStock": false,
+    "isNew": false,
+    "isOnOffer": false,
+    "tags": [
+      "doujinshi",
+      "bluearchive"
+    ],
+    "instagramUrl": "https://www.instagram.com/p/Dgi60V3mFRe/?img_index=1",
+    "extractedFrom": "instagram",
+    "extractedWith": "Instaloader Server",
+    "extractionDate": "2026-12-05T04:58:57.734Z",
+    "categories": [
+      "Doujinshis",
+      "Artbooks",
+      "Otros",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": 1796446738311,
+    "image": "/images/products/product-1796446738311-0.webp",
+    "images": [
+      "/images/products/product-1796446738311-0.webp",
+      "/images/products/product-1796446738311-1.webp",
+      "/images/products/product-1796446738311-2.webp",
+      "/images/products/product-1796446738311-3.webp",
+      "/images/products/product-1796446738311-4.webp",
+      "/images/products/product-1796446738311-5.webp",
+      "/images/products/product-1796446738311-6.webp",
+      "/images/products/product-1796446738311-7.webp",
+      "/images/products/product-1796446738311-8.webp"
+    ],
+    "name": "Phantasy Star Online 2 Fashion Catalog 2018-2019: STARS and GUARDIANS",
+    "description": "Recopila alrededor de 3.000 artículos cosméticos implementados en el juego entre julio de 2018 y julio de 2019, abarcando el final del Episodio 5 y el inicio del Episodio 6!",
+    "details": "Recopila alrededor de 3.000 artículos cosméticos implementados en el juego entre julio de 2018 y julio de 2019, abarcando el final del Episodio 5 y el inicio del Episodio 6!",
+    "price": 34999,
+    "category": "Artbooks",
+    "subcategory": "",
+    "inStock": false,
+    "isNew": false,
+    "isOnOffer": false,
+    "tags": [
+      "videogames",
+      "books"
+    ],
+    "instagramUrl": "https://www.instagram.com/p/DgiLQ7mJYpp/?img_index=1",
+    "extractedFrom": "instagram",
+    "extractedWith": "Instaloader Server",
+    "extractionDate": "2026-12-05T04:58:57.735Z",
+    "categories": [
+      "Artbooks",
+      "Guide Books",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": 1796446738411,
+    "image": "/images/products/product-1796446738411-0.webp",
+    "images": [
+      "/images/products/product-1796446738411-0.webp",
+      "/images/products/product-1796446738411-1.webp",
+      "/images/products/product-1796446738411-2.webp",
+      "/images/products/product-1796446738411-3.webp",
+      "/images/products/product-1796446738411-4.webp",
+      "/images/products/product-1796446738411-5.webp",
+      "/images/products/product-1796446738411-6.webp",
+      "/images/products/product-1796446738411-7.webp",
+      "/images/products/product-1796446738411-8.webp",
+      "/images/products/product-1796446738411-9.webp"
+    ],
+    "name": "Vampire Artworks",
+    "description": "Conocido en Occidente como Darkstalkers: Official Complete Works, este libro recopila ilustraciones y material conceptual de la franquicia de videojuegos de pelea Darkstalkers (llamada Vampire en Japón). El arte de la portada fue realizado por Kinu Nishimura!",
+    "details": "Conocido en Occidente como Darkstalkers: Official Complete Works, este libro recopila ilustraciones y material conceptual de la franquicia de videojuegos de pelea Darkstalkers (llamada Vampire en Japón). El arte de la portada fue realizado por Kinu Nishimura!",
+    "price": 319999,
+    "category": "Artbooks",
+    "subcategory": "",
+    "inStock": false,
+    "isNew": false,
+    "isOnOffer": false,
+    "tags": [
+      "videogames",
+      "books",
+      "morrigan"
+    ],
+    "instagramUrl": "https://www.instagram.com/p/DggYXx5pTu7/?img_index=1",
+    "extractedFrom": "instagram",
+    "extractedWith": "Instaloader Server",
+    "extractionDate": "2026-12-05T04:58:57.735Z",
+    "categories": [
+      "Artbooks",
+      "Videojuegos"
+    ]
+  },
+  {
+    "id": 1796446951003,
+    "image": "/images/products/product-1796446951003-0.webp",
+    "images": [
+      "/images/products/product-1796446951003-0.webp",
+      "/images/products/product-1796446951003-1.webp",
+      "/images/products/product-1796446951003-2.webp",
+      "/images/products/product-1796446951003-3.webp",
+      "/images/products/product-1796446951003-4.webp",
+      "/images/products/product-1796446951003-5.webp",
+      "/images/products/product-1796446951003-6.webp"
+    ],
+    "name": "Blue archive C102 Utsura-Uraraka Set",
+    "description": "Set de 3 artículos del videojuego Blue Archive que incluye:\n• Artbook Doujinshi de Ryuuge Kisaki llamado \"RAKUGAKI WAHA- 17\"\n• Carpeta plástica A4 de Hayase Yuuka\n• Llavero de goma de Asuma Toki\n\nEN STOCK SIN PAÑO DE MICROFIBRA",
+    "details": "Set de 3 artículos del videojuego Blue Archive que incluye:\n• Artbook Doujinshi de Ryuuge Kisaki llamado \"RAKUGAKI WAHA- 17\"\n• Carpeta plástica A4 de Hayase Yuuka\n• Llavero de goma de Asuma Toki\n\nEN STOCK SIN PAÑO DE MICROFIBRA",
+    "price": 34999,
+    "category": "Doujinshis",
+    "subcategory": "",
+    "inStock": true,
+    "isNew": true,
+    "isOnOffer": true,
+    "tags": [
+      "doujinshi",
+      "bluearchive"
+    ],
+    "instagramUrl": "https://www.instagram.com/p/Dgi60V3mFRe/?img_index=1",
+    "extractedFrom": "instagram",
+    "extractedWith": "Instaloader Server",
+    "extractionDate": "2026-12-05T05:02:30.017Z",
+    "categories": [
+      "Doujinshis",
+      "Artbooks",
+      "Otros",
+      "Videojuegos"
+    ],
+    "discountPercentage": 0,
+    "originalPrice": 34999,
+    "offerStartDate": "",
+    "offerEndDate": ""
   }
 ];

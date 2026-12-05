@@ -96,18 +96,32 @@ export default function Header() {
     }));
   }, [debouncedValue, searchIndex]);
 
+  const submitSearch = () => {
+    if (selectedIndex >= 0 && suggestions[selectedIndex]) {
+      navigate(`/product/${suggestions[selectedIndex].slug}`);
+      setSearchValue('');
+    } else if (searchValue.trim()) {
+      navigate(`/tienda?headerSearch=${encodeURIComponent(searchValue.trim())}`);
+    } else {
+      return;
+    }
+    setShowSuggestions(false);
+    setSelectedIndex(-1);
+    // Cerrar el teclado virtual en celulares
+    document.activeElement?.blur();
+  };
+
+  // El botón "buscar" del teclado en celulares dispara el submit del form,
+  // no un keydown Enter — por eso el input va envuelto en un <form>
+  const handleFormSubmit = (e) => {
+    e.preventDefault();
+    submitSearch();
+  };
+
   const handleKeyDown = (e) => {
     if (e.key === 'Enter') {
-      if (selectedIndex >= 0 && suggestions[selectedIndex]) {
-        navigate(`/product/${suggestions[selectedIndex].slug}`);
-        setSearchValue('');
-        setShowSuggestions(false);
-        setSelectedIndex(-1);
-      } else if (searchValue.trim()) {
-        navigate(`/tienda?headerSearch=${encodeURIComponent(searchValue.trim())}`);
-        setShowSuggestions(false);
-        setSelectedIndex(-1);
-      }
+      e.preventDefault();
+      submitSearch();
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
       setSelectedIndex(prev => (prev < suggestions.length - 1 ? prev + 1 : prev));
@@ -210,6 +224,7 @@ export default function Header() {
           maxW="500px"
           position="relative"
         >
+          <Box as="form" onSubmit={handleFormSubmit}>
           <InputGroup size="md">
             <InputLeftElement pointerEvents="none" h="100%">
               <Icon as={FaSearch} color="whiteAlpha.500" boxSize={4} />
@@ -217,6 +232,7 @@ export default function Header() {
             <Input
               ref={inputRef}
               type="text"
+              enterKeyHint="search"
               placeholder="Buscar productos..."
               value={searchValue}
               onChange={(e) => {
@@ -267,6 +283,7 @@ export default function Header() {
               </InputRightElement>
             )}
           </InputGroup>
+          </Box>
 
           {/* Dropdown de sugerencias desktop */}
           {showSuggestions && suggestions.length > 0 && (
@@ -414,12 +431,14 @@ export default function Header() {
 
       {/* Buscador en mobile */}
       <Box display={{ xl: 'none' }} px={2} pb={2} bg="arkya.surface" position="relative">
+        <Box as="form" onSubmit={handleFormSubmit}>
         <InputGroup size="md">
           <InputLeftElement pointerEvents="none" h="100%">
             <Icon as={FaSearch} color="whiteAlpha.500" boxSize={4} />
           </InputLeftElement>
           <Input
             type="text"
+            enterKeyHint="search"
             placeholder="Buscar productos..."
             value={searchValue}
             onChange={(e) => {
@@ -469,6 +488,7 @@ export default function Header() {
             </InputRightElement>
           )}
         </InputGroup>
+        </Box>
 
         {/* Dropdown de sugerencias mobile */}
         {showSuggestions && suggestions.length > 0 && (

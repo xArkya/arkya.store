@@ -11,7 +11,7 @@ import {
   Icon,
   HStack,
 } from '@chakra-ui/react';
-import { FaInstagram, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
+import { FaInstagram, FaChevronLeft, FaChevronRight, FaEnvelope } from 'react-icons/fa';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const HERO_IMAGES = [
@@ -105,7 +105,7 @@ export default function Hero() {
               exclusivo importado directamente desde Japón. Productos originales
               de calidad que no encontrás en ningún otro lado. Hacemos envíos a
               todo el país y también traemos libros a pedido. Contactanos por
-              Instagram @arkya.store
+              Instagram @arkya.store o por mail arkya.store@gmail.com
             </Text>
             <Stack
               spacing={{ base: 4, sm: 6 }}
@@ -129,6 +129,23 @@ export default function Hero() {
                 _hover={{ bg: "alpha.200" }}
               >
                 Instagram
+              </Button>
+              <Button
+                as={"a"}
+                href={"mailto:arkya.store@gmail.com"}
+                rounded={"md"}
+                size={"md"}
+                fontWeight={"medium"}
+                px={6}
+                leftIcon={<Icon as={FaEnvelope} h={4} w={4} />}
+                colorScheme={"gray"}
+                bg={"transparent"}
+                border="1px"
+                borderColor="alpha.500"
+                color="arkya.text"
+                _hover={{ bg: "alpha.200" }}
+              >
+                Email
               </Button>
             </Stack>
           </Stack>

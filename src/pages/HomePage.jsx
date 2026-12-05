@@ -103,7 +103,7 @@ function GameCountdownBadge({ variant = 'large' }) {
     <Text
       fontSize={variant === 'small' ? { base: 'sm', md: 'md' } : { base: 'lg', md: '4xl' }}
       fontWeight="extrabold"
-      color="alpha.900"
+      color="whiteAlpha.900"
       lineHeight="1"
       textShadow="0 0 20px rgba(255,255,255,0.4), 0 0 40px rgba(65, 191, 169,0.3)"
       letterSpacing="widest"
@@ -162,7 +162,7 @@ function GameInviteModal({ isOpen, onClose }) {
           zIndex={2}
           borderRadius="full"
           size="lg"
-          _hover={{ bg: 'alpha.200', transform: 'rotate(90deg)' }}
+          _hover={{ bg: 'whiteAlpha.200', transform: 'rotate(90deg)' }}
           transition="all 0.3s ease"
         />
 
@@ -204,7 +204,7 @@ function GameInviteModal({ isOpen, onClose }) {
                 animation="pulse 2s ease-in-out infinite"
               />
               <Box
-                bg="alpha.200"
+                bg="whiteAlpha.200"
                 p={{ base: 5, md: 6 }}
                 borderRadius="full"
 
@@ -231,7 +231,7 @@ function GameInviteModal({ isOpen, onClose }) {
                 textShadow="0 0 30px rgba(65, 191, 169, 0.8)"
               >
                 ¡Adiviná el anime
-                <Box as="span" display="block" color="arkya.accent">
+                <Box as="span" display="block" color="#63d3c2">
                   y GANÁ descuentos!
                 </Box>
               </Heading>
@@ -245,16 +245,16 @@ function GameInviteModal({ isOpen, onClose }) {
             </Box>
 
             <Box
-              bg="alpha.150"
+              bg="whiteAlpha.150"
               px={6}
               py={3}
               borderRadius="2xl"
 
               border="1px solid"
-              borderColor="alpha.200"
+              borderColor="whiteAlpha.200"
               boxShadow="0 4px 20px rgba(0, 0, 0, 0.2)"
             >
-              <Text fontSize={{ base: 'xs', md: 'sm' }} color="arkya.accent" mb={1} fontWeight="semibold" letterSpacing="wide">
+              <Text fontSize={{ base: 'xs', md: 'sm' }} color="#63d3c2" mb={1} fontWeight="semibold" letterSpacing="wide">
                 TIEMPO RESTANTE
               </Text>
               <GameCountdownBadge variant="small" />
@@ -262,7 +262,7 @@ function GameInviteModal({ isOpen, onClose }) {
 
             <Text
               fontSize={{ base: 'sm', md: 'md' }}
-              color="alpha.900"
+              color="whiteAlpha.900"
               maxW="280px"
               lineHeight="relaxed"
             >
@@ -298,7 +298,7 @@ function GameInviteModal({ isOpen, onClose }) {
               variant="ghost"
               color="teal.100"
               fontWeight="semibold"
-              _hover={{ bg: 'alpha.200', color: 'arkya.text' }}
+              _hover={{ bg: 'whiteAlpha.200', color: 'white' }}
               borderRadius="full"
               size="sm"
               onClick={onClose}
@@ -1156,6 +1156,10 @@ export default function HomePage({ storeOnly = false }) {
                 rel="noopener noreferrer"
               >
                 Instagram
+              </a>{" "}
+              o por{" "}
+              <a href="mailto:arkya.store@gmail.com">
+                mail
               </a>
               !
             </Box>
@@ -1214,7 +1218,7 @@ export default function HomePage({ storeOnly = false }) {
                 >
                   <HStack spacing={{ base: 3, md: 5 }} align="center">
                     <Box
-                      bg="alpha.300"
+                      bg="whiteAlpha.300"
                       p={{ base: 3, md: 4 }}
                       borderRadius="full"
 
@@ -1802,10 +1806,19 @@ export default function HomePage({ storeOnly = false }) {
                       />
                       {inputValue && (
                         <InputRightElement width="2.5rem">
-                          <IconButton
+                          <Box
+                            as="button"
+                            type="button"
+                            aria-label="Limpiar búsqueda"
+                            display="flex"
+                            alignItems="center"
+                            justifyContent="center"
                             h="1.75rem"
-                            size="sm"
-                            icon={<CloseIcon />}
+                            w="1.75rem"
+                            borderRadius="md"
+                            color="alpha.700"
+                            transition="color 0.2s, background 0.2s"
+                            _hover={{ color: "arkya.text", bg: "alpha.300" }}
                             onClick={() => {
                               setInputValue("");
                               setSearchTerm("");
@@ -1815,11 +1828,9 @@ export default function HomePage({ storeOnly = false }) {
                                 setCurrentPage(parseInt(lastPage));
                               }
                             }}
-                            variant="ghost"
-                            colorScheme="blackAlpha"
-                            aria-label="Limpiar búsqueda"
-                            _hover={{ bg: "alpha.300" }}
-                          />
+                          >
+                            <CloseIcon boxSize={3} />
+                          </Box>
                         </InputRightElement>
                       )}
                     </InputGroup>
@@ -2647,6 +2658,13 @@ export default function HomePage({ storeOnly = false }) {
                       style={{ color: "#63d3c2", textDecoration: "underline" }}
                     >
                       Instagram
+                    </a>{" "}
+                    o por{" "}
+                    <a
+                      href="mailto:arkya.store@gmail.com"
+                      style={{ color: "#63d3c2", textDecoration: "underline" }}
+                    >
+                      mail
                     </a>{" "}
                     y lo conseguimos por vos. Enviamos a todo el país con
                     seguimiento y embalaje seguro.

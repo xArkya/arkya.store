@@ -63,8 +63,11 @@ function App() {
       <Box width="100%" flex="1">
         <Suspense fallback={PageFallback}>
           <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/tienda" element={<HomePage storeOnly />} />
+            {/* key distinto por ruta: React Router reutiliza la instancia al ser el
+                mismo componente, y sin key el estado (búsqueda, isHeaderSearch, etc.)
+                se filtra entre home y tienda ocultando secciones */}
+            <Route path="/" element={<HomePage key="home" />} />
+            <Route path="/tienda" element={<HomePage storeOnly key="tienda" />} />
             <Route path="/product/:slug/instagram" element={<ProductInstagramRedirect />} />
             <Route path="/product/:slug" element={<ProductPage />} />
             {import.meta.env.VITE_ENABLE_ADMIN === 'true' && AdminPage && (

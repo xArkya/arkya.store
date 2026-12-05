@@ -25,6 +25,8 @@ import {
   FaStar,
   FaArrowLeft,
   FaShoppingBag,
+  FaEnvelope,
+  FaInstagram,
 } from 'react-icons/fa';
 import { Link as RouterLink } from 'react-router-dom';
 import { SEO } from '../components/SEO';
@@ -142,7 +144,7 @@ export default function GuidesPage() {
             Guías de Compra
           </Heading>
           <Text color={pageSub} fontSize="lg" maxW="2xl">
-            Todo lo que necesitás saber sobre nuestros productos, envíos y cómo hacer tu pedido. Si no encontrás tu duda, escribinos por Instagram.
+            Todo lo que necesitás saber sobre nuestros productos, envíos y cómo hacer tu pedido. Si no encontrás tu duda, escribinos por Instagram o por email.
           </Text>
         </VStack>
 
@@ -240,19 +242,30 @@ export default function GuidesPage() {
               ¿Todavía tenés dudas?
             </Text>
             <Text color={cardSub}>
-              Escribinos directo por Instagram y te ayudamos con tu consulta personalizada.
+              Escribinos directo por Instagram o por email (arkya.store@gmail.com) y te ayudamos con tu consulta personalizada.
             </Text>
-            <Button
-              as="a"
-              href="https://instagram.com/arkya.store"
-              target="_blank"
-              rel="noopener noreferrer"
-              colorScheme="teal"
-              size="lg"
-              leftIcon={<FaShoppingBag />}
-            >
-              Contactar por Instagram
-            </Button>
+            <Flex gap={3} wrap="wrap" justify="center">
+              <Button
+                as="a"
+                href="https://instagram.com/arkya.store"
+                target="_blank"
+                rel="noopener noreferrer"
+                colorScheme="teal"
+                size="lg"
+                leftIcon={<FaInstagram />}
+              >
+                Instagram
+              </Button>
+              <Button
+                as="a"
+                href="mailto:arkya.store@gmail.com"
+                colorScheme="blue"
+                size="lg"
+                leftIcon={<FaEnvelope />}
+              >
+                Email
+              </Button>
+            </Flex>
           </VStack>
         </Box>
       </Container>

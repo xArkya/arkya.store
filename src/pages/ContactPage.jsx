@@ -67,7 +67,7 @@ export default function ContactPage() {
     <>
       <SEO
         title="Contacto | Arkya Store - Artículos Importados de Japón"
-        description="Contactanos para comprar artbooks, doujinshi, mangas, guías, novelas ligeras, revistas Jump y merchandising importado de Japón. Envíos a todo Argentina. Instagram: @arkya.store"
+        description="Contactanos para comprar artbooks, doujinshi, mangas, guías, novelas ligeras, revistas Jump y merchandising importado de Japón. Envíos a todo Argentina. Instagram: @arkya.store | Email: arkya.store@gmail.com"
         url="https://arkya.store/contacto"
         keywords="contacto, arkya store, artbooks, doujinshi, manga, japón, importados, tienda, instagram, comprar, envíos, argentina"
       />

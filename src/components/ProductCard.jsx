@@ -27,7 +27,7 @@ import {
   List,
   ListItem
 } from '@chakra-ui/react';
-import { FaShoppingBag, FaEye, FaChevronLeft, FaChevronRight, FaExclamationTriangle, FaInstagram, FaShareAlt, FaHeart } from 'react-icons/fa';
+import { FaShoppingBag, FaEye, FaChevronLeft, FaChevronRight, FaExclamationTriangle, FaInstagram, FaShareAlt, FaHeart, FaEnvelope } from 'react-icons/fa';
 import { Link as RouterLink } from 'react-router-dom';
 import { useCart } from '../context/useCart';
 import { useAgeVerification } from '../context/useAgeVerification.js';
@@ -35,6 +35,7 @@ import { useLikes, getLikeUser, setLikeUser } from '../hooks/useLikes';
 import { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { getProductSlug } from '../utils/slugify';
+import EmailSendForm from './EmailSendForm';
 
 const MotionBox = motion(Box);
 
@@ -47,6 +48,16 @@ export default function ProductCard({ product }) {
   const { isOpen, onOpen, onClose } = useDisclosure();
   // Modal para consulta por Instagram
   const { isOpen: isConsultOpen, onOpen: onConsultOpen, onClose: onConsultClose } = useDisclosure();
+  const [showEmailForm, setShowEmailForm] = useState(false);
+
+  // Mensaje de consulta compartido por Instagram y el envío por email
+  const consultMessage = `Hola, me interesa el producto: ${name}\nhttps://arkya.store/product/${getProductSlug(product)}\n(actualmente sin stock)`;
+
+  // Al cerrar el modal de consulta, volver al paso de elegir canal
+  const closeConsultModal = () => {
+    setShowEmailForm(false);
+    onConsultClose();
+  };
   // Modal para pedir Instagram/email al dar like
   const { isOpen: isLikeModalOpen, onOpen: onLikeModalOpen, onClose: onLikeModalClose } = useDisclosure();
   const [likeUserInput, setLikeUserInput] = useState(getLikeUser());
@@ -819,25 +830,26 @@ export default function ProductCard({ product }) {
       </Modal>
       
       {/* Modal de consulta por Instagram */}
-      <Modal isOpen={isConsultOpen} onClose={onConsultClose} isCentered size="md">
+      <Modal isOpen={isConsultOpen} onClose={closeConsultModal} isCentered size="md">
         <ModalOverlay bg="blackAlpha.600" />
         <ModalContent bg="arkya.card" color="white" borderRadius="lg" boxShadow="xl">
           <ModalHeader borderBottomWidth="1px" borderColor="whiteAlpha.300">
             <Flex align="center" gap={2}>
               <Icon as={FaInstagram} />
-              <Text>Consultar por Instagram</Text>
+              <Icon as={FaEnvelope} />
+              <Text>Consultar</Text>
             </Flex>
           </ModalHeader>
           <ModalCloseButton />
           <ModalBody pb={6} pt={4}>
             <VStack spacing={4} align="start">
               <Text>
-                Para consultar sobre este producto a través de Instagram, sigue estos pasos:
+                Para consultar sobre este producto podés escribirnos por Instagram o por email, sigue estos pasos:
               </Text>
               <List spacing={3}>
                 <ListItem display="flex" alignItems="center">
                   <Badge mr={2} colorScheme="brand" fontSize="sm" borderRadius="full" px={2}>1</Badge>
-                  <Text>Haz clic en "Copiar y abrir Instagram"</Text>
+                  <Text>Elegí "Copiar y abrir Instagram" o "Enviar por Email"</Text>
                 </ListItem>
                 <ListItem display="flex" alignItems="center">
                   <Badge mr={2} colorScheme="brand" fontSize="sm" borderRadius="full" px={2}>2</Badge>
@@ -845,11 +857,11 @@ export default function ProductCard({ product }) {
                 </ListItem>
                 <ListItem display="flex" alignItems="center">
                   <Badge mr={2} colorScheme="brand" fontSize="sm" borderRadius="full" px={2}>3</Badge>
-                  <Text>Se abrirá Instagram en una nueva pestaña</Text>
+                  <Text>Instagram se abre en una nueva pestaña; por email dejás tu mail y la consulta se envía directo</Text>
                 </ListItem>
                 <ListItem display="flex" alignItems="center">
                   <Badge mr={2} colorScheme="brand" fontSize="sm" borderRadius="full" px={2}>4</Badge>
-                  <Text>Pega el mensaje (Ctrl+V en PC o Cmd+V en MAC) en el chat</Text>
+                  <Text>En Instagram pegá el mensaje (Ctrl+V en PC o Cmd+V en MAC); por email no tenés que hacer nada más</Text>
                 </ListItem>
               </List>
               <Text fontWeight="bold" mt={2}>
@@ -877,10 +889,25 @@ export default function ProductCard({ product }) {
             </VStack>
           </ModalBody>
 
-          <ModalFooter borderTopWidth="1px" borderColor="whiteAlpha.300">
+          <ModalFooter borderTopWidth="1px" borderColor="whiteAlpha.300" flexDirection="column" alignItems="center" gap={3}>
+            {showEmailForm ? (
+              <EmailSendForm
+                subject={`Consulta - ${name}`}
+                message={consultMessage}
+                sendLabel="Enviar consulta"
+                onCancel={() => setShowEmailForm(false)}
+                onSent={closeConsultModal}
+              />
+            ) : (
+              <>
+            <Flex direction={{ base: 'column', sm: 'row' }} gap={3} w="100%">
             <Button
               colorScheme="brand"
-              mr={3}
+              flex={1}
+              whiteSpace="normal"
+              h="auto"
+              minH={12}
+              py={2}
               leftIcon={<FaInstagram />}
               onClick={() => {
                 try {
@@ -901,7 +928,7 @@ export default function ProductCard({ product }) {
                       });
                       
                       // Cerrar modal
-                      onConsultClose();
+                      closeConsultModal();
                       
                       // Abrir Instagram después de un breve retraso
                       setTimeout(() => {
@@ -929,7 +956,7 @@ export default function ProductCard({ product }) {
                         position: "top-right"
                       });
                       
-                      onConsultClose();
+                      closeConsultModal();
                       
                       setTimeout(() => {
                         window.open("https://ig.me/m/arkya.store", "_blank");
@@ -955,7 +982,27 @@ export default function ProductCard({ product }) {
               }}>
               Copiar y abrir Instagram
             </Button>
-            <Button variant="ghost" onClick={onConsultClose}>Cancelar</Button>
+            <Button
+              colorScheme="blue"
+              flex={1}
+              whiteSpace="normal"
+              h="auto"
+              minH={12}
+              py={2}
+              leftIcon={<FaEnvelope />}
+              onClick={() => setShowEmailForm(true)}
+              size="lg"
+              borderRadius="md"
+              _hover={{
+                transform: 'translateY(-2px)',
+                boxShadow: 'lg',
+              }}>
+              Enviar por Email
+            </Button>
+            </Flex>
+            <Button variant="ghost" size="md" onClick={closeConsultModal}>Cancelar</Button>
+              </>
+            )}
           </ModalFooter>
         </ModalContent>
       </Modal>

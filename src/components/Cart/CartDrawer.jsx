@@ -33,8 +33,9 @@ import {
   InputGroup,
   InputRightElement
 } from '@chakra-ui/react';
-import { FaTrash, FaInstagram, FaClipboard, FaCheckCircle, FaExclamationCircle, FaTag, FaTimes, FaShieldAlt, FaPlane, FaStore, FaTruck, FaCalendarAlt } from 'react-icons/fa';
+import { FaTrash, FaInstagram, FaClipboard, FaCheckCircle, FaExclamationCircle, FaTag, FaTimes, FaShieldAlt, FaPlane, FaStore, FaTruck, FaCalendarAlt, FaEnvelope } from 'react-icons/fa';
 import { useCart } from '../../context/useCart';
+import EmailSendForm from '../EmailSendForm';
 import { Link as RouterLink } from 'react-router-dom';
 import { validateCoupon } from '../../data/coupons';
 import { products } from '../../data/products';
@@ -50,6 +51,7 @@ const CartDrawer = ({ isOpen, onClose }) => {
   const { isOpen: isInstructionsOpen, onOpen: onInstructionsOpen, onClose: onInstructionsClose } = useDisclosure();
   const [couponCode, setCouponCode] = useState('');
   const [isApplyingCoupon, setIsApplyingCoupon] = useState(false);
+  const [showEmailForm, setShowEmailForm] = useState(false);
 
   // Método de entrega: 'retiro' (Monte Castro), 'retro' (Retro Market,
   // solo hasta el 7/11/2026) o 'envio' (Correo Argentino)
@@ -74,8 +76,8 @@ const CartDrawer = ({ isOpen, onClose }) => {
   const modalHighlightColor = 'brand.300';
   const deliveryHintColor = 'gray.400';
   
-  // Función para generar el mensaje para Instagram
-  const generateInstagramMessage = () => {
+  // Función para generar el mensaje del pedido (Instagram o email)
+  const generateOrderMessage = () => {
     if (cart.length === 0) return '';
     
     const isSingle = cart.length === 1;
@@ -184,6 +186,7 @@ const CartDrawer = ({ isOpen, onClose }) => {
 
   // Al cerrar el modal sin comprar, volver al carrito
   const handleInstructionsCancel = () => {
+    setShowEmailForm(false);
     onInstructionsClose();
     window.dispatchEvent(new CustomEvent('open-cart'));
   };
@@ -191,7 +194,7 @@ const CartDrawer = ({ isOpen, onClose }) => {
   // Función para copiar el mensaje y abrir Instagram
   const handleCopyAndOpenInstagram = async () => {
     try {
-      const message = generateInstagramMessage();
+      const message = generateOrderMessage();
       
       // Usar la API moderna del Clipboard
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -240,6 +243,13 @@ const CartDrawer = ({ isOpen, onClose }) => {
     }
   };
 
+  // Al terminar de enviar el pedido por email, cerrar modal y drawer
+  const handleEmailSent = () => {
+    setShowEmailForm(false);
+    onInstructionsClose();
+    onClose();
+  };
+
   return (
     <>
       <Drawer isOpen={isOpen} placement="right" onClose={onClose} size="md">
@@ -282,7 +292,7 @@ const CartDrawer = ({ isOpen, onClose }) => {
                     <FaExclamationCircle />
                     <Text>
                       Algún producto del carrito ya no tiene stock. Te confirmamos
-                      disponibilidad por Instagram.
+                      disponibilidad por Instagram o email.
                     </Text>
                   </Flex>
                 )}
@@ -484,7 +494,6 @@ const CartDrawer = ({ isOpen, onClose }) => {
                 <Button
                   bg="teal.400"
                   color="white"
-                  leftIcon={<FaInstagram />}
                   onClick={handleBuyClick}
                   flex="1"
                   _hover={{
@@ -493,7 +502,7 @@ const CartDrawer = ({ isOpen, onClose }) => {
                     boxShadow: 'md',
                   }}
                 >
-                  Comprar por Instagram
+                  Realizar pedido
                 </Button>
               </HStack>
             </DrawerFooter>
@@ -502,17 +511,17 @@ const CartDrawer = ({ isOpen, onClose }) => {
       </Drawer>
 
       {/* Modal de instrucciones para compra por Instagram */}
-      <Modal isOpen={isInstructionsOpen} onClose={handleInstructionsCancel} isCentered size="lg" scrollBehavior="inside">
+      <Modal isOpen={isInstructionsOpen} onClose={handleInstructionsCancel} isCentered size={{ base: 'lg', md: 'xl' }} scrollBehavior="inside">
         <ModalOverlay />
         <ModalContent bg={modalBgColor} color={modalTextColor} mx={4}>
           <ModalHeader fontSize="2xl" fontWeight="bold" pb={2}>
-            Comprar por Instagram
+            Realizar pedido
           </ModalHeader>
           <ModalCloseButton />
           <ModalBody pb={6}>
             <VStack spacing={5} align="stretch">
               <Text fontSize="md" color={'gray.300'}>
-                Estás a punto de realizar tu compra a través de Instagram. Sigue estos sencillos pasos:
+                Estás a punto de realizar tu compra. Podés enviarnos el pedido por Instagram o por email (arkya.store@gmail.com), lo que te quede más cómodo:
               </Text>
 
               {/* Método de entrega */}
@@ -593,20 +602,20 @@ const CartDrawer = ({ isOpen, onClose }) => {
                       color={modalTextColor}
                     />
                     <Text fontSize="xs" color={deliveryHintColor} alignSelf="start">
-                      Con tu localidad y CP te cotizamos el envío por Instagram.
+                      Con tu localidad y CP te cotizamos el envío por Instagram o email.
                     </Text>
                   </VStack>
                 )}
 
                 {deliveryMethod === 'retiro' && (
                   <Text mt={3} fontSize="xs" color={deliveryHintColor}>
-                    Coordinamos día y horario por Instagram una vez hecho el pedido.
+                    Coordinamos día y horario por Instagram o email una vez hecho el pedido.
                   </Text>
                 )}
 
                 {deliveryMethod === 'retro' && (
                   <Text mt={3} fontSize="xs" color={deliveryHintColor}>
-                    Lo retirás en nuestro stand de Retro Market. Coordinamos por Instagram una vez hecho el pedido.
+                    Lo retirás en nuestro stand de Retro Market. Coordinamos por Instagram o email una vez hecho el pedido.
                   </Text>
                 )}
               </Box>
@@ -617,25 +626,25 @@ const CartDrawer = ({ isOpen, onClose }) => {
                   <Box flex="1">
                     <Text fontWeight="semibold" mb={1}>Paso 1: Copiar mensaje</Text>
                     <Text fontSize="sm" color={'gray.400'}>
-                      Al hacer clic en el botón, el mensaje con tu pedido se copiará automáticamente.
+                      Al hacer clic en Instagram o Email, el mensaje con tu pedido se copiará automáticamente (por email además se envía directo a nuestra casilla).
                     </Text>
                   </Box>
                 </ListItem>
                 <ListItem display="flex" alignItems="flex-start">
                   <ListIcon as={FaInstagram} color={modalHighlightColor} mt={1} fontSize="xl" />
                   <Box flex="1">
-                    <Text fontWeight="semibold" mb={1}>Paso 2: Abrir Instagram</Text>
+                    <Text fontWeight="semibold" mb={1}>Paso 2: Elegí cómo enviarlo</Text>
                     <Text fontSize="sm" color={'gray.400'}>
-                      Se abrirá automáticamente el chat de @arkya.store en una nueva pestaña.
+                      Instagram abre el chat de @arkya.store en una nueva pestaña; Email te pide tu mail y envía el pedido directo desde acá.
                     </Text>
                   </Box>
                 </ListItem>
                 <ListItem display="flex" alignItems="flex-start">
                   <ListIcon as={FaCheckCircle} color={modalHighlightColor} mt={1} fontSize="xl" />
                   <Box flex="1">
-                    <Text fontWeight="semibold" mb={1}>Paso 3: Pegar y enviar</Text>
+                    <Text fontWeight="semibold" mb={1}>Paso 3: Enviar</Text>
                     <Text fontSize="sm" color={'gray.400'}>
-                      Pega el mensaje en el chat (Ctrl+V en PC o Cmd+V en MAC) y envíalo para completar tu pedido.
+                      En Instagram pegá el mensaje (Ctrl+V en PC o Cmd+V en MAC); por email no tenés que hacer nada más, nos llega automáticamente.
                     </Text>
                   </Box>
                 </ListItem>
@@ -676,34 +685,71 @@ const CartDrawer = ({ isOpen, onClose }) => {
                     },
                   }}
                 >
-                  {generateInstagramMessage()}
+                  {generateOrderMessage()}
                 </Box>
               </Box>
             </VStack>
           </ModalBody>
-          <ModalFooter gap={3} justifyContent="center">
-            <Button 
-              variant="ghost" 
-              size="lg"
-              onClick={handleInstructionsCancel}
-            >
-              Cancelar
-            </Button>
-            <Button
-              bg="teal.400"
-              color="white"
-              size="lg"
-              leftIcon={<FaInstagram />}
-              onClick={handleCopyAndOpenInstagram}
-              isDisabled={!deliveryValid}
-              _hover={{
-                bg: 'teal.500',
-                transform: 'translateY(-2px)',
-                boxShadow: 'xl',
-              }}
-            >
-              {deliveryValid ? 'Copiar y abrir Instagram' : 'Elegí método de entrega'}
-            </Button>
+          <ModalFooter flexDirection="column" alignItems="center" gap={3} pt={0}>
+            {showEmailForm ? (
+              <EmailSendForm
+                subject="Pedido - Arkya Store"
+                message={generateOrderMessage()}
+                sendLabel="Enviar pedido"
+                onCancel={() => setShowEmailForm(false)}
+                onSent={handleEmailSent}
+              />
+            ) : (
+              <>
+                <Flex direction={{ base: 'column', sm: 'row' }} gap={3} w="100%">
+                  <Button
+                    bg="teal.400"
+                    color="white"
+                    size="lg"
+                    flex={1}
+                    whiteSpace="normal"
+                    h="auto"
+                    minH={12}
+                    py={2}
+                    leftIcon={<FaInstagram />}
+                    onClick={handleCopyAndOpenInstagram}
+                    isDisabled={!deliveryValid}
+                    _hover={{
+                      bg: 'teal.500',
+                      transform: 'translateY(-2px)',
+                      boxShadow: 'xl',
+                    }}
+                  >
+                    {deliveryValid ? 'Copiar y abrir Instagram' : 'Elegí método de entrega'}
+                  </Button>
+                  <Button
+                    colorScheme="blue"
+                    size="lg"
+                    flex={1}
+                    whiteSpace="normal"
+                    h="auto"
+                    minH={12}
+                    py={2}
+                    leftIcon={<FaEnvelope />}
+                    onClick={() => setShowEmailForm(true)}
+                    isDisabled={!deliveryValid}
+                    _hover={{
+                      transform: 'translateY(-2px)',
+                      boxShadow: 'xl',
+                    }}
+                  >
+                    Enviar por Email
+                  </Button>
+                </Flex>
+                <Button
+                  variant="ghost"
+                  size="md"
+                  onClick={handleInstructionsCancel}
+                >
+                  Cancelar
+                </Button>
+              </>
+            )}
           </ModalFooter>
         </ModalContent>
       </Modal>

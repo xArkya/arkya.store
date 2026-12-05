@@ -57,7 +57,7 @@ export default function CatalogPromoPopup() {
             </Heading>
             <Text color="whiteAlpha.800" fontSize="md">
               Ahora podés buscar entre miles de libros y
-              doujinshi de Japón y pedirlos directamente por Instagram!
+              doujinshi de Japón y pedirlos directamente por Instagram o por email!
             </Text>
             <Button
               as={RouterLink}

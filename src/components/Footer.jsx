@@ -107,7 +107,7 @@ export default function Footer() {
           <Stack align="flex-start" spacing={5}>
             <SectionTitle>Contactanos</SectionTitle>
             <Text fontSize="sm" color="whiteAlpha.700" lineHeight="tall">
-              Pedidos, consultas y disponibilidad directo por Instagram.
+              Pedidos, consultas y disponibilidad por Instagram o por email.
             </Text>
             <HStack spacing={3}>
               <IconButton
@@ -147,6 +147,15 @@ export default function Footer() {
               _hover={{ color: 'teal.200' }}
             >
               @arkya.store
+            </Link>
+            <Link
+              href="mailto:arkya.store@gmail.com"
+              fontSize="sm"
+              fontWeight="semibold"
+              color="teal.300"
+              _hover={{ color: 'teal.200' }}
+            >
+              arkya.store@gmail.com
             </Link>
           </Stack>
         </SimpleGrid>

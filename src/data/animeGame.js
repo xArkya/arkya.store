@@ -5,35 +5,35 @@ export const GAME_LEVELS = [
     id: 1,
     name: 'Nivel 1 - Muy fácil',
     pixelSize: 15,
-    image: '/images/muyfacil6.webp',
+    image: '/images/muyfacil8.webp',
     discount: 5,
   },
   {
     id: 2,
     name: 'Nivel 2 - Fácil',
     pixelSize: 20,
-    image: '/images/facil6.webp',
+    image: '/images/facil8.webp',
     discount: 5,
   },
   {
     id: 3,
     name: 'Nivel 3 - Normal',
     pixelSize: 30,
-    image: '/images/normal6.webp',
+    image: '/images/normal8.webp',
     discount: 5,
   },
   {
     id: 4,
     name: 'Nivel 4 - Difícil',
-    pixelSize: 45,
-    image: '/images/dificil6.webp',
+    pixelSize: 30,
+    image: '/images/dificil8.webp',
     discount: 7,
   },
   {
     id: 5,
     name: 'Nivel 5 - Imposible',
-    pixelSize: 40,
-    image: '/images/imposible6.webp',
+    pixelSize: 35,
+    image: '/images/imposible8.webp',
     discount: 10,
   },
 ];
@@ -41,7 +41,7 @@ export const GAME_LEVELS = [
 // Fecha límite del juego actual - EDITABLE
 // Formato: 'YYYY-MM-DDTHH:MM:SS' (ej: '2026-07-15T00:00:00')
 // Cuando pasa esta fecha, el juego se bloquea y se reinicia para la próxima ronda
-export const GAME_DEADLINE = '2026-09-05T14:00:00';
+export const GAME_DEADLINE = '2026-12-07T00:00:00';
 
 // --- RESPUESTAS DE LA RONDA ANTERIOR ---
 // Personalizá imágenes y nombres de la ronda que ya terminó.
@@ -417,13 +417,13 @@ export const GAME_CONFIG = {
 // 4. Reemplazá los entry.XXX con los IDs reales de tus campos.
 
 const GOOGLE_FORM_BASE_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSd4zxuxYMWOvfIovFL2JLKjuC3T0zRt8xessEHOav9csvUX5g/formResponse";
-const ENTRY_1 = "entry.1583645955";   // Nivel 1
-const ENTRY_2 = "entry.885633228";    // Nivel 2
-const ENTRY_3 = "entry.543856572";     // Nivel 3
-const ENTRY_4 = "entry.109907129";     // Nivel 4
-const ENTRY_5 = "entry.1015080073";   // Nivel 5
-const ENTRY_USER = "entry.428186057";  // Usuario (último)
+  "https://docs.google.com/forms/d/e/1FAIpQLSco26R9ypDUeh37m0Sx5cxBKkJjeNEN9ZZ2KJ7VUnjLVdpv2Q/formResponse";
+const ENTRY_1 = "entry.163685325";    // Nivel 1
+const ENTRY_2 = "entry.1483230617";   // Nivel 2
+const ENTRY_3 = "entry.392255744";    // Nivel 3
+const ENTRY_4 = "entry.1501749138";   // Nivel 4
+const ENTRY_5 = "entry.580686241";    // Nivel 5
+const ENTRY_USER = "entry.2062413741"; // Usuario (último)
 
 export function getGameUser() {
   try {

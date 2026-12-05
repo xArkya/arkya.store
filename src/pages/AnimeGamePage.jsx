@@ -446,7 +446,7 @@ export default function AnimeGamePage() {
           descuentos.
         </Text>
       </Box>
-      <Text fontSize="sm" color="teal.600">
+      <Text fontSize="sm" color="teal.300">
         Seguinos en Instagram para no perderte la próxima ronda.
       </Text>
     </>
@@ -780,7 +780,7 @@ export default function AnimeGamePage() {
                               <Box w="100%">
                                 <Text
                                   fontSize="sm"
-                                  color="whiteAlpha.500"
+                                  color="whiteAlpha.700"
                                   mb={2}
                                   textAlign="left"
                                 >
@@ -805,7 +805,7 @@ export default function AnimeGamePage() {
                               <Box w="100%">
                                 <Text
                                   fontSize="sm"
-                                  color="whiteAlpha.500"
+                                  color="whiteAlpha.700"
                                   mb={2}
                                   textAlign="left"
                                 >
@@ -897,10 +897,10 @@ export default function AnimeGamePage() {
                   {/* Barra de progreso */}
                   <Box>
                     <Flex justify="space-between" mb={2}>
-                      <Text color="whiteAlpha.500" fontSize="sm">
+                      <Text color="arkya.textSoft" fontSize="sm">
                         Nivel {currentLevelIndex + 1} de {GAME_LEVELS.length}
                       </Text>
-                      <Text color="teal.300" fontSize="sm" fontWeight="bold">
+                      <Text color="arkya.accent" fontSize="sm" fontWeight="bold">
                         Escribí el nombre del anime
                       </Text>
                     </Flex>
@@ -909,7 +909,7 @@ export default function AnimeGamePage() {
                       size="sm"
                       colorScheme="teal"
                       borderRadius="full"
-                      bg="whiteAlpha.200"
+                      bg="alpha.200"
                     />
                   </Box>
 
@@ -924,10 +924,6 @@ export default function AnimeGamePage() {
                     >
                       {currentLevel.name}
                     </Badge>
-                    <Text fontSize="sm" color="whiteAlpha.500" mt={2}>
-                      Dificultad:{" "}
-                      {"⭐".repeat(Math.min(currentLevelIndex + 1, 5))}
-                    </Text>
                   </Box>
 
                   {/* Imagen pixelada */}
@@ -964,7 +960,7 @@ export default function AnimeGamePage() {
                       <Button
                         size="sm"
                         variant="ghost"
-                        color="whiteAlpha.500"
+                        color="arkya.textSoft"
                         onClick={handleSkipLevel}
                         px={4}
                         flexShrink={0}
@@ -1013,7 +1009,7 @@ export default function AnimeGamePage() {
                     <VStack spacing={6}>
                       <Icon as={FaTrophy} fontSize="5xl" color="yellow.400" />
 
-                      <Heading size="xl" textAlign="center">
+                      <Heading size="xl" color="white" textAlign="center">
                         ¡Juego Completado!
                       </Heading>
 
@@ -1059,7 +1055,7 @@ export default function AnimeGamePage() {
                                     {ans.levelName}
                                   </Badge>
                                   <Box>
-                                    <Text fontSize="s" color="whiteAlpha.500">
+                                    <Text fontSize="s" color="whiteAlpha.700">
                                       Respuesta: {ans.answer}
                                     </Text>
                                   </Box>

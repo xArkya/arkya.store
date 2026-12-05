@@ -27,7 +27,7 @@ const faqCategories = [
     faqs: [
       {
         question: '¿Cómo puedo realizar un pedido?',
-        answer: 'Puedes realizar un pedido navegando por nuestro catálogo, agregando productos al carrito y siguiendo el proceso de checkout o hablandome directamente por instagram @arkya.store'
+        answer: 'Puedes realizar un pedido navegando por nuestro catálogo, agregando productos al carrito y siguiendo el proceso de checkout o escribiéndonos directamente por instagram @arkya.store o por mail a arkya.store@gmail.com'
       },
       {
         question: '¿Cuanto tardan en llegar desde Japón?',

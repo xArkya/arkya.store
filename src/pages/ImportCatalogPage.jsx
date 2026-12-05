@@ -42,8 +42,9 @@ import {
   useDisclosure,
   useToast,
 } from '@chakra-ui/react';
-import { FaSearch, FaBookOpen, FaInstagram, FaChevronLeft, FaChevronRight, FaChevronDown, FaCheck, FaCheckCircle, FaClipboard, FaExclamationTriangle, FaInfoCircle, FaTimes, FaBan } from 'react-icons/fa';
+import { FaSearch, FaBookOpen, FaInstagram, FaChevronLeft, FaChevronRight, FaChevronDown, FaCheck, FaCheckCircle, FaClipboard, FaExclamationTriangle, FaInfoCircle, FaTimes, FaBan, FaEnvelope } from 'react-icons/fa';
 import { SEO } from '../components/SEO';
+import EmailSendForm from '../components/EmailSendForm';
 import { useSearchParams } from 'react-router-dom';
 import { JP_CATEGORY_TREE, JP_PRICE_BANDS, JP_SEARCH_ALIASES } from '../data/jpCatalogFilters';
 import { reportCatalogSearch } from '../data/searchLog';
@@ -516,6 +517,13 @@ export default function ImportCatalogPage() {
       return !o;
     });
   const { isOpen: isConsultOpen, onOpen: onConsultOpen, onClose: onConsultClose } = useDisclosure();
+  const [showEmailForm, setShowEmailForm] = useState(false);
+
+  // Al cerrar el modal de consulta, volver al paso de elegir canal
+  const closeConsultModal = () => {
+    setShowEmailForm(false);
+    onConsultClose();
+  };
   const { isOpen: isPreviewOpen, onOpen: onPreviewOpen, onClose: onPreviewClose } = useDisclosure();
   const abortRef = useRef(null);
   const resultsRef = useRef(null);
@@ -1378,16 +1386,17 @@ export default function ImportCatalogPage() {
     } catch {
       toast({
         title: 'No se pudo copiar',
-        description: 'Anotá los títulos y consultanos por Instagram: @arkya.store',
+        description: 'Anotá los títulos y consultanos por Instagram (@arkya.store) o por mail a arkya.store@gmail.com',
         status: 'warning',
         duration: 5000,
         isClosable: true,
         position: 'top',
       });
     }
-    onConsultClose();
+    closeConsultModal();
     window.open(IG_DM_URL, '_blank', 'noopener,noreferrer');
   };
+
 
   const selectedList = Object.values(selected);
   // totalCount puede ser aproximado mientras se escanea la región sin-stock:
@@ -1407,7 +1416,7 @@ export default function ImportCatalogPage() {
     <>
       <SEO
         title="Catálogo Japonés | Arkya Store"
-        description="Buscá libros, mangas, artbooks y doujinshi del catálogo japonés y consultanos por Instagram."
+        description="Buscá libros, mangas, artbooks y doujinshi del catálogo japonés y consultanos por Instagram o email."
         url="https://arkya.store/catalogo"
         keywords="catálogo japonés, manga, doujinshi, artbooks, libros japón, importados, arkya store"
       />
@@ -1428,7 +1437,7 @@ export default function ImportCatalogPage() {
             </Flex>
             <Text color="alpha.600" fontSize="lg" maxW="xl">
               Buscá libros y doujinshis. Marcá los que te interesen y consultanos
-              por Instagram para que los cotizemos!
+              por Instagram o por email para que los cotizemos!
             </Text>
             <Text color="alpha.600" fontSize="lg" maxW="xl">
               La disponibilidad y el precio final de cada producto se confirman al momento de la consulta.
@@ -1537,13 +1546,13 @@ export default function ImportCatalogPage() {
                       Tené en cuenta que algunos libros pueden no aparecer ni
                       en inglés: en Japón a veces usan un nombre distinto al
                       habitual y también hay otros títulos que solo figuran en japonés. Si no
-                      lo encontrás, consultanos por Instagram y lo buscamos
+                      lo encontrás, consultanos por Instagram o por email y lo buscamos
                       nosotros.
                     </Text>
                   </Flex>
                   {/* Cada recomendación en su propio recuadro */}
                   {[
-                    'Este catálogo muestra solo una parte de lo que podemos conseguir: hay muchísimos más libros disponibles. Si buscás algo puntual que no aparece, consultanos por Instagram — las ediciones normales de mangas y novelas suelen poder traerse todas, por eso no se muestran en el catalogo',
+                    'Este catálogo muestra solo una parte de lo que podemos conseguir: hay muchísimos más libros disponibles. Si buscás algo puntual que no aparece, consultanos por Instagram o por email — las ediciones normales de mangas y novelas suelen poder traerse todas, por eso no se muestran en el catalogo',
                     'Los rangos de precio son un promedio basado en las últimas veces que el producto estuvo en stock — el precio final puede ser distinto.',
                     'No todo está en stock en Japón: es un catálogo de productos que podemos traer. Al consultarnos te confirmamos disponibilidad y precio final.',
                   ].map((note) => (
@@ -1766,7 +1775,7 @@ export default function ImportCatalogPage() {
                   {query ? `No hay resultados para “${query}”.` : 'No hay resultados.'}
                 </Text>
                 <Text color="alpha.500" fontSize="md">
-                  Si no lo encontrás, consultanos por Instagram y lo buscamos nosotros.
+                  Si no lo encontrás, consultanos por Instagram o por email y lo buscamos nosotros.
                 </Text>
               </VStack>
             )}
@@ -1932,7 +1941,7 @@ export default function ImportCatalogPage() {
                             borderColor="teal.400"
                             color="teal.300"
                             _hover={{ bg: 'whiteAlpha.100', borderColor: 'teal.300' }}
-                            leftIcon={<FaInstagram />}
+                            leftIcon={<FaEnvelope />}
                             mt={p.releaseDate ? 0 : 'auto'}
                             onClick={(e) => {
                               e.stopPropagation();
@@ -2114,13 +2123,13 @@ export default function ImportCatalogPage() {
             bg="white"
             color="teal.600"
             borderRadius="full"
-            leftIcon={<FaInstagram />}
+            leftIcon={<FaEnvelope />}
             onClick={() => openConsult(selectedList)}
             whiteSpace="nowrap"
             w={{ base: 'full', md: 'auto' }}
             _hover={{ bg: 'teal.50' }}
           >
-            Consultar por Instagram
+            Consultar
           </Button>
           <Button
             size="md"
@@ -2136,19 +2145,19 @@ export default function ImportCatalogPage() {
         </Flex>
       )}
 
-      {/* Modal de consulta por Instagram (mismo estilo que "Comprar por Instagram") */}
-      <Modal isOpen={isConsultOpen} onClose={onConsultClose} isCentered size="lg" scrollBehavior="inside">
+      {/* Modal de consulta (mismo estilo que el de compra) */}
+      <Modal isOpen={isConsultOpen} onClose={closeConsultModal} isCentered size={{ base: 'lg', md: 'xl' }} scrollBehavior="inside">
         <ModalOverlay />
         <ModalContent bg="arkya.modal" color="white" mx={4} maxH="85vh" overflowY="auto">
           <ModalHeader fontSize="3xl" fontWeight="bold" pb={2}>
-            Consultar por Instagram
+            Consultar
           </ModalHeader>
           <ModalCloseButton />
           <ModalBody pb={6}>
             <VStack spacing={5} align="stretch">
               <Text fontSize="lg" color="whiteAlpha.700">
                 Vas a consultar por {consultItems?.length > 1 ? `${consultItems.length} productos` : 'un producto'} del
-                catálogo a pedido. Sigue estos sencillos pasos:
+                catálogo a pedido. Podés escribirnos por Instagram o por email (arkya.store@gmail.com):
               </Text>
 
               <List spacing={4}>
@@ -2157,25 +2166,25 @@ export default function ImportCatalogPage() {
                   <Box flex="1">
                     <Text fontWeight="semibold" mb={1}>Paso 1: Copiar mensaje</Text>
                     <Text fontSize="md" color="whiteAlpha.600">
-                      Al hacer clic en el botón, el mensaje con tu consulta se copiará automáticamente.
+                      Al hacer clic en Instagram o Email, el mensaje con tu consulta se copiará automáticamente (por email además se envía directo a nuestra casilla).
                     </Text>
                   </Box>
                 </ListItem>
                 <ListItem display="flex" alignItems="flex-start">
                   <ListIcon as={FaInstagram} color="teal.300" mt={1} fontSize="xl" />
                   <Box flex="1">
-                    <Text fontWeight="semibold" mb={1}>Paso 2: Abrir Instagram</Text>
+                    <Text fontWeight="semibold" mb={1}>Paso 2: Elegí cómo enviarlo</Text>
                     <Text fontSize="md" color="whiteAlpha.600">
-                      Se abrirá automáticamente el chat de @arkya.store en una nueva pestaña.
+                      Instagram abre el chat de @arkya.store en una nueva pestaña; Email te pide tu mail y envía la consulta directo desde acá.
                     </Text>
                   </Box>
                 </ListItem>
                 <ListItem display="flex" alignItems="flex-start">
                   <ListIcon as={FaCheckCircle} color="teal.300" mt={1} fontSize="xl" />
                   <Box flex="1">
-                    <Text fontWeight="semibold" mb={1}>Paso 3: Pegar y enviar</Text>
+                    <Text fontWeight="semibold" mb={1}>Paso 3: Enviar</Text>
                     <Text fontSize="md" color="whiteAlpha.600">
-                      Pega el mensaje en el chat (Ctrl+V en PC o Cmd+V en MAC) y envíalo para que te pasemos precio y disponibilidad.
+                      En Instagram pegá el mensaje (Ctrl+V en PC o Cmd+V en MAC); por email no tenés que hacer nada más, nos llega automáticamente.
                     </Text>
                   </Box>
                 </ListItem>
@@ -2206,20 +2215,49 @@ export default function ImportCatalogPage() {
               </Box>
             </VStack>
           </ModalBody>
-          <ModalFooter gap={3} justifyContent="center">
-            <Button variant="ghost" size="lg" onClick={onConsultClose}>
-              Cancelar
-            </Button>
-            <Button
-              bg="teal.400"
-              color="white"
-              size="lg"
-              leftIcon={<FaInstagram />}
-              onClick={handleCopyAndOpenInstagram}
-              _hover={{ bg: 'teal.500' }}
-            >
-              Copiar y abrir Instagram
-            </Button>
+          <ModalFooter flexDirection="column" alignItems="center" gap={3} pt={0}>
+            {showEmailForm ? (
+              <EmailSendForm
+                subject="Consulta catálogo - Arkya Store"
+                message={buildMessage(consultItems || [])}
+                sendLabel="Enviar consulta"
+                onCancel={() => setShowEmailForm(false)}
+                onSent={closeConsultModal}
+              />
+            ) : (
+              <>
+                <Flex direction={{ base: 'column', sm: 'row' }} gap={3} w="100%">
+                  <Button
+                    bg="teal.400"
+                    color="white"
+                    size="lg"
+                    flex={1}
+                    whiteSpace="normal"
+                    h="auto"
+                    minH={12}
+                    py={2}
+                    leftIcon={<FaInstagram />}
+                    onClick={handleCopyAndOpenInstagram}
+                    _hover={{ bg: 'teal.500' }}
+                  >
+                    Copiar y abrir Instagram
+                  </Button>
+                  <Button
+                    colorScheme="blue"
+                    size="lg"
+                    flex={1}
+                    leftIcon={<FaEnvelope />}
+                    onClick={() => setShowEmailForm(true)}
+                    _hover={{ transform: 'translateY(-2px)', boxShadow: 'lg' }}
+                  >
+                    Enviar por Email
+                  </Button>
+                </Flex>
+                <Button variant="ghost" size="md" onClick={closeConsultModal}>
+                  Cancelar
+                </Button>
+              </>
+            )}
           </ModalFooter>
         </ModalContent>
       </Modal>
