@@ -3127,7 +3127,7 @@ export const products = [
     ],
     "category": "Mangas",
     "subcategory": "Ediciones Especiales",
-    "isNew": true,
+    "isNew": false,
     "inStock": true,
     "adultContent": false,
     "details": "",
@@ -5793,7 +5793,7 @@ export const products = [
     ],
     "category": "Artbooks",
     "subcategory": "",
-    "isNew": true,
+    "isNew": false,
     "inStock": true,
     "adultContent": false,
     "isFeria": false,
@@ -9536,12 +9536,12 @@ export const products = [
     "name": "Bleach - All Colour But The Black",
     "description": "Artbook de Bleach, ilustrado por Tite Kubo en formato A4\nIncluye 2 despegables",
     "details": "Artbook de Bleach, ilustrado por Tite Kubo en formato A4\nIncluye 2 despegables",
-    "price": 54999,
+    "price": 69999,
     "category": "Artbooks",
     "subcategory": "",
-    "inStock": false,
-    "isNew": false,
-    "isOnOffer": false,
+    "inStock": true,
+    "isNew": true,
+    "isOnOffer": true,
     "tags": [],
     "instagramUrl": "https://www.instagram.com/p/DRxorOBDxWX/?img_index=1",
     "extractedFrom": "instagram",
@@ -9549,7 +9549,11 @@ export const products = [
     "extractionDate": "2026-06-27T00:40:30.422Z",
     "categories": [
       "Artbooks"
-    ]
+    ],
+    "discountPercentage": 0,
+    "originalPrice": 54999,
+    "offerStartDate": "",
+    "offerEndDate": ""
   },
   {
     "id": 1782520953202,
@@ -13647,7 +13651,7 @@ export const products = [
     "category": "Mangas",
     "subcategory": "Ediciones Especiales",
     "inStock": true,
-    "isNew": true,
+    "isNew": false,
     "isOnOffer": true,
     "tags": [],
     "instagramUrl": "https://www.instagram.com/p/DGcDeJvs6l2/?img_index=1",
@@ -19508,7 +19512,7 @@ export const products = [
     "category": "Revistas",
     "subcategory": "",
     "inStock": true,
-    "isNew": true,
+    "isNew": false,
     "isOnOffer": true,
     "tags": [
       "anime",
@@ -19895,7 +19899,7 @@ export const products = [
     "category": "Artbooks",
     "subcategory": "",
     "inStock": true,
-    "isNew": true,
+    "isNew": false,
     "isOnOffer": true,
     "tags": [
       "anime",
@@ -20274,7 +20278,7 @@ export const products = [
     "category": "Revistas",
     "subcategory": "",
     "inStock": true,
-    "isNew": true,
+    "isNew": false,
     "isOnOffer": true,
     "tags": [
       "magazine",
@@ -20493,7 +20497,7 @@ export const products = [
     "category": "Doujinshis",
     "subcategory": "",
     "inStock": true,
-    "isNew": true,
+    "isNew": false,
     "isOnOffer": true,
     "tags": [
       "touhou",
@@ -20954,7 +20958,7 @@ export const products = [
     "category": "Guide Books",
     "subcategory": "",
     "inStock": true,
-    "isNew": true,
+    "isNew": false,
     "isOnOffer": true,
     "tags": [
       "pokemon",
@@ -21140,7 +21144,7 @@ export const products = [
     "category": "Artbooks",
     "subcategory": "",
     "inStock": true,
-    "isNew": true,
+    "isNew": false,
     "isOnOffer": true,
     "tags": [
       "anime",
@@ -21455,7 +21459,7 @@ export const products = [
     "category": "Artbooks",
     "subcategory": "",
     "inStock": true,
-    "isNew": true,
+    "isNew": false,
     "isOnOffer": true,
     "tags": [
       "anime",
@@ -22401,5 +22405,74 @@ export const products = [
     "originalPrice": 34999,
     "offerStartDate": "",
     "offerEndDate": ""
+  },
+  {
+    "id": 1796520037957,
+    "image": "/images/products/product-1796520037957-0.webp",
+    "images": [
+      "/images/products/product-1796520037957-0.webp",
+      "/images/products/product-1796520037957-1.webp",
+      "/images/products/product-1796520037957-2.webp",
+      "/images/products/product-1796520037957-3.webp",
+      "/images/products/product-1796520037957-4.webp",
+      "/images/products/product-1796520037957-5.webp",
+      "/images/products/product-1796520037957-6.webp",
+      "/images/products/product-1796520037957-7.webp",
+      "/images/products/product-1796520037957-8.webp",
+      "/images/products/product-1796520037957-9.webp"
+    ],
+    "name": "KMC: Kemeko Marvelous Colors",
+    "description": "Libro oficial de arte y guía visual de la serie de anime y manga Kemeko Deluxe!\nRecopila diseños de personajes, ilustraciones a color y material promocional de la adaptación al anime de 2008.",
+    "details": "Libro oficial de arte y guía visual de la serie de anime y manga Kemeko Deluxe!\nRecopila diseños de personajes, ilustraciones a color y material promocional de la adaptación al anime de 2008.",
+    "price": 34999,
+    "category": "Artbooks",
+    "subcategory": "",
+    "inStock": false,
+    "isNew": false,
+    "isOnOffer": false,
+    "tags": [
+      "anime",
+      "books"
+    ],
+    "instagramUrl": "https://www.instagram.com/p/DglkBRDmGHi/?img_index=1",
+    "extractedFrom": "instagram",
+    "extractedWith": "Instaloader Server",
+    "extractionDate": "2026-12-06T01:20:37.596Z",
+    "categories": [
+      "Artbooks"
+    ],
+    "adultContent": true
+  },
+  {
+    "id": 1796520037924,
+    "image": "/images/products/product-1796520037924-0.webp",
+    "images": [
+      "/images/products/product-1796520037924-0.webp",
+      "/images/products/product-1796520037924-1.webp",
+      "/images/products/product-1796520037924-2.webp",
+      "/images/products/product-1796520037924-3.webp",
+      "/images/products/product-1796520037924-4.webp"
+    ],
+    "name": "Weekly TV Gamer N.° Vol. 33 28/11 1997",
+    "description": "Revista de videojuegos con portada de Crash Bandicoot, incluye menciones a otros títulos populares de la época para consolas como PlayStation, Sega Saturn y Nintendo 64, entre ellos Bust-A-Move: Dance & Rhythm Action, Einhänder, Diddy Kong Racing, Famista 64 y X-Men vs. Street Fighter!",
+    "details": "Revista de videojuegos con portada de Crash Bandicoot, incluye menciones a otros títulos populares de la época para consolas como PlayStation, Sega Saturn y Nintendo 64, entre ellos Bust-A-Move: Dance & Rhythm Action, Einhänder, Diddy Kong Racing, Famista 64 y X-Men vs. Street Fighter!",
+    "price": 29999,
+    "category": "Revistas",
+    "subcategory": "",
+    "inStock": true,
+    "isNew": true,
+    "isOnOffer": false,
+    "tags": [
+      "books",
+      "videogames"
+    ],
+    "instagramUrl": "https://www.instagram.com/p/Dgkx4VuJa33/?img_index=1",
+    "extractedFrom": "instagram",
+    "extractedWith": "Instaloader Server",
+    "extractionDate": "2026-12-06T01:20:37.596Z",
+    "categories": [
+      "Revistas",
+      "Videojuegos"
+    ]
   }
 ];
