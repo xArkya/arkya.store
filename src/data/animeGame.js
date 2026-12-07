@@ -90,6 +90,55 @@ export const PAST_ROUND_ANSWERS = [
 // En la página se ordenan por deadline de más reciente a más antigua.
 export const GAME_HISTORY = [
   {
+    id: "ronda7",
+    name: "Ronda 7 - Diciembre 2026",
+    deadline: "7",
+    // Las respuestas se muestran recién a partir de esta fecha/hora
+    revealAt: "2026-12-07T00:00:00",
+    answers: [
+      {
+        level: "Nivel 1 - Muy Fácil",
+        image: "/images/muyfacil8.webp",
+        answer: "Your Name",
+        answerAlt: "Kimi no Na wa",
+        color: "green",
+        malUrl: "https://myanimelist.net/anime/32281/Kimi_no_Na_wa",
+      },
+      {
+        level: "Nivel 2 - Fácil",
+        image: "/images/facil8.webp",
+        answer: "Code Geass",
+        answerAlt: "Code Geass: Lelouch of the Rebellion",
+        color: "teal",
+        malUrl: "https://myanimelist.net/anime/1575/Code_Geass__Hangyaku_no_Lelouch",
+      },
+      {
+        level: "Nivel 3 - Normal",
+        image: "/images/normal8.webp",
+        answer: "School Days",
+        answerAlt: "",
+        color: "yellow",
+        malUrl: "https://myanimelist.net/anime/2476/School_Days",
+      },
+      {
+        level: "Nivel 4 - Difícil",
+        image: "/images/dificil8.webp",
+        answer: "The Tower of Druaga: The Aegis of Uruk",
+        answerAlt: "Druaga no Tou",
+        color: "orange",
+        malUrl: "https://myanimelist.net/anime/3230/Druaga_no_Tou__The_Aegis_of_Uruk",
+      },
+      {
+        level: "Nivel 5 - Imposible",
+        image: "/images/imposible8.webp",
+        answer: "Interceptor Doll HoiHoi-san",
+        answerAlt: "Ichigeki Sacchuu!! Hoihoi-san",
+        color: "red",
+        malUrl: "https://myanimelist.net/anime/932/Ichigeki_Sacchuu_Hoihoi-san",
+      },
+    ],
+  },
+  {
     id: "ronda6",
     name: "Ronda 6 - Septiembre 2026",
     deadline: "6",

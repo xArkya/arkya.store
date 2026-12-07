@@ -232,7 +232,10 @@ export default function AnimeGamePage() {
     userEmail.trim() && `Email: ${userEmail.trim()}`,
   ].filter(Boolean).join(' / ');
 
-  const sortedHistory = [...GAME_HISTORY].sort((a, b) => new Date(b.deadline) - new Date(a.deadline));
+  // Las rondas con revealAt futuro quedan ocultas hasta esa fecha/hora
+  const sortedHistory = [...GAME_HISTORY]
+    .filter((r) => !r.revealAt || Date.now() >= new Date(r.revealAt).getTime())
+    .sort((a, b) => new Date(b.deadline) - new Date(a.deadline));
   const [selectedRoundId, setSelectedRoundId] = useState(() => sortedHistory[0]?.id || '');
   const selectedRound = sortedHistory.find(r => r.id === selectedRoundId) || sortedHistory[0];
   const currentAnswers = selectedRound ? selectedRound.answers : PAST_ROUND_ANSWERS;
