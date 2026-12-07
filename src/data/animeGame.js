@@ -123,7 +123,7 @@ export const GAME_HISTORY = [
       {
         level: "Nivel 4 - Difícil",
         image: "/images/dificil8.webp",
-        answer: "The Tower of Druaga: The Aegis of Uruk",
+        answer: "The Tower of Druaga",
         answerAlt: "Druaga no Tou",
         color: "orange",
         malUrl: "https://myanimelist.net/anime/3230/Druaga_no_Tou__The_Aegis_of_Uruk",
